@@ -1,7 +1,7 @@
 name: Copy my CV to socc.io
 
 on:
-  # Run once per week
+  # Run on the first day of each month
   schedule:
     - cron: '19 5 1 * *'
 
@@ -19,12 +19,8 @@ jobs:
     environment: github-pages
     
     steps:
-      - name: ssh keys
-        run: |
-          eval `ssh-agent -s`
-          ssh-add - <<< '${{ secrets.PRIVATE_KEY_CV_LATEX_REPO }}'
       - name: Get cv-latex repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7.0.1
         with:
           ssh-key: ${{ secrets.PRIVATE_KEY_CV_LATEX_REPO }}
           repository: michelinux/cv-latex
